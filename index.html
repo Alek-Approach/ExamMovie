@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Exam (2009) – Critical Thinking, Logic & Decision-Making</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#14213D; --gold:#C9A227; --gold-soft:#F3E7BC;
+  --bg:#F4F6F9; --surface:#FFFFFF; --ink:#1B2333; --muted:#5A6478;
+  --rule:#D5DAE3; --field:#FAFBFD; --ok:#1E7A4C; --bad:#B23A3A;
+  --ok-bg:#E3F3EA; --bad-bg:#F8E4E4;
+  --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans:"Atkinson Hyperlegible", "Segoe UI", Arial, sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#0E1830; --gold:#D9B648; --gold-soft:#3B3418;
+    --bg:#0F1626; --surface:#17213A; --ink:#E7EBF2; --muted:#A3ADC0;
+    --rule:#2C3A58; --field:#1C2844; --ok:#6FD3A0; --bad:#F09090;
+    --ok-bg:#163A2A; --bad-bg:#3E1E22;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1.05rem;line-height:1.6;
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+
+/* Top bar */
+.bar{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;
+  padding:env(safe-area-inset-top,0px) 0 0}
+.bar-in{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:1rem;padding:.6rem 1.25rem;flex-wrap:wrap}
+.bar strong{font-family:var(--serif);font-weight:700;letter-spacing:.01em}
+.bar nav{display:flex;gap:.25rem;margin-left:auto;flex-wrap:wrap}
+.bar a{color:#fff;text-decoration:none;padding:.3rem .7rem;border-radius:4px;font-size:.92rem}
+.bar a:hover,.bar a:focus-visible{background:rgba(255,255,255,.12)}
+.saved{font-size:.85rem;color:var(--gold);min-width:4.5rem;text-align:right}
+
+/* Hero */
+.hero{background:var(--navy);color:#fff;border-bottom:4px solid var(--gold)}
+.hero-in{max-width:960px;margin:0 auto;padding:3rem 1.25rem 3.25rem;display:grid;grid-template-columns:1.3fr 1fr;gap:2.5rem;align-items:center}
+.hero h1{font-family:var(--serif);font-size:clamp(2.6rem,7vw,4.4rem);line-height:1;margin:0 0 .5rem;font-weight:700}
+.hero h1 small{display:block;font-size:.38em;color:var(--gold);margin-top:.6rem;font-weight:500}
+.hero p{margin:.4rem 0;color:#D6DCE8;max-width:34rem}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:.25rem 1rem;margin-top:1.25rem;font-size:.95rem}
+.meta dt{color:var(--gold)} .meta dd{margin:0;color:#fff}
+
+/* The blank paper */
+.paper{position:relative;background:#FDFDFB;aspect-ratio:3/4;max-width:260px;justify-self:center;width:100%;
+  box-shadow:0 20px 40px rgba(0,0,0,.35);transform:rotate(2.5deg);border-radius:2px}
+.paper .num{position:absolute;top:14px;left:16px;font-family:var(--serif);font-size:.8rem;color:#9AA3B2}
+.paper .clock{position:absolute;bottom:-22px;right:-18px;background:#B8261F;color:#fff;font-family:var(--serif);
+  font-weight:700;font-size:1.5rem;padding:.35rem .8rem;border-radius:3px;transform:rotate(-2.5deg);font-variant-numeric:tabular-nums}
+
+/* Student info */
+.who{max-width:960px;margin:-1.4rem auto 0;padding:0 1.25rem;position:relative;z-index:2}
+.who-card{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:1rem 1.25rem;display:grid;grid-template-columns:2fr 1fr;gap:1rem}
+.who label{display:block;font-size:.88rem;color:var(--muted);margin-bottom:.2rem}
+
+main{max-width:960px;margin:0 auto;padding:1rem 1.25rem 4rem}
+.objectives{margin:2rem 0}
+.objectives ul{columns:2;column-gap:2rem;padding-left:1.2rem;margin:.5rem 0 0}
+.objectives li{break-inside:avoid;margin-bottom:.3rem}
+
+/* Parts */
+.part{margin-top:3.5rem}
+.part-head{display:flex;align-items:baseline;gap:1rem;border-bottom:3px solid var(--navy);padding-bottom:.4rem;margin-bottom:1.5rem}
+@media (prefers-color-scheme: dark){.part-head{border-color:var(--gold)}}
+.part-head span{font-family:var(--serif);font-size:3rem;line-height:1;color:var(--gold);font-weight:700}
+.part-head h2{font-family:var(--serif);font-size:1.7rem;margin:0}
+.activity{background:var(--surface);border:1px solid var(--rule);border-left:5px solid var(--gold);border-radius:4px;padding:1.4rem 1.5rem;margin-bottom:1.5rem}
+.activity h3{font-family:var(--serif);font-size:1.35rem;margin:0 0 .25rem;color:var(--ink)}
+.activity h3 .time{font-family:var(--sans);font-size:.85rem;font-weight:400;color:var(--muted);margin-left:.4rem}
+.activity h4{font-size:1.02rem;margin:1.5rem 0 .4rem}
+.lead{color:var(--muted);margin:.2rem 0 1rem}
+.box{background:var(--gold-soft);border-radius:4px;padding:.9rem 1.1rem;margin:.75rem 0 1rem}
+
+/* Fields */
+textarea,input[type=text],select{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--field);
+  border:1px solid var(--rule);border-radius:4px;padding:.5rem .65rem}
+textarea{resize:vertical;min-height:2.6rem;line-height:1.5;overflow:hidden}
+textarea:focus,input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.q{margin:0 0 1rem}
+.q > label,.q > p{display:block;margin:0 0 .35rem}
+ol.qs{padding-left:1.4rem;margin:0} ol.qs li{margin-bottom:1rem}
+ol.qs li::marker{font-weight:700;color:var(--muted)}
+
+/* Tables */
+.tw{overflow-x:auto;margin:.5rem 0 1rem}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{border:1px solid var(--rule);padding:.5rem;vertical-align:top;text-align:left}
+th{background:var(--navy);color:#fff;font-weight:700;font-size:.93rem}
+td.k{font-weight:700;width:24%;background:var(--field)}
+td textarea{border:none;background:transparent;padding:.2rem;min-height:2.2rem}
+td textarea:focus{background:var(--field)}
+
+/* Vocab match */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.match-row{display:grid;grid-template-columns:1fr 5.5rem 1.6rem;gap:.5rem;align-items:center;margin-bottom:.4rem}
+.defs{list-style:none;padding:0;margin:0}
+.defs li{margin-bottom:.4rem;padding-left:1.8rem;text-indent:-1.8rem}
+.defs b{display:inline-block;width:1.8rem;text-indent:0;color:var(--gold)}
+.blank-row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-bottom:.6rem}
+.blank-row input{width:10rem;display:inline-block}
+.mark{font-weight:700;width:1.6rem;text-align:center}
+.mark.ok{color:var(--ok)} .mark.bad{color:var(--bad)}
+.wordbank{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0 1rem}
+.wordbank span{border:1px solid var(--rule);border-radius:3px;padding:.1rem .55rem;font-size:.93rem;background:var(--field)}
+
+/* Challenges */
+.challenge{border-top:1px solid var(--rule);padding-top:1rem;margin-top:1rem}
+.challenge:first-of-type{border-top:none;margin-top:0;padding-top:0}
+.challenge h4{margin-top:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.reveal{margin-top:.6rem}
+.reveal-text{display:none;background:var(--ok-bg);color:var(--ink);border-radius:4px;padding:.6rem .9rem;margin-top:.5rem}
+.reveal-text.show{display:block}
+
+/* Buttons */
+button{font:inherit;font-size:.95rem;cursor:pointer;border-radius:4px;padding:.45rem 1rem;border:1px solid var(--navy);background:var(--navy);color:#fff}
+@media (prefers-color-scheme: dark){button{border-color:var(--gold);background:transparent;color:var(--gold)}}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+.btns{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:.75rem}
+.score{font-weight:700}
+
+/* Reflection */
+.counter{font-size:.92rem;color:var(--muted);margin-top:.3rem}
+.counter.good{color:var(--ok)}
+.checklist{list-style:none;padding:0;margin:.4rem 0 1rem}
+.checklist li{margin-bottom:.25rem}
+.checklist label{display:flex;gap:.5rem;align-items:flex-start;cursor:pointer}
+.checklist input{margin-top:.35rem;accent-color:var(--gold)}
+
+footer{max-width:960px;margin:0 auto;padding:1.5rem 1.25rem 3rem;display:flex;gap:.75rem;flex-wrap:wrap;border-top:1px solid var(--rule)}
+footer p{flex-basis:100%;margin:0 0 .5rem;color:var(--muted);font-size:.92rem}
+
+@media (max-width:720px){
+  .hero-in{grid-template-columns:1fr;padding-top:2rem}
+  .paper{max-width:170px}
+  .who-card,.match,.two{grid-template-columns:1fr}
+  .objectives ul{columns:1}
+  .bar nav{margin-left:0}
+}
+@media print{
+  .bar,.btns,footer,.reveal,.paper{display:none!important}
+  body{background:#fff;color:#000;font-size:11pt}
+  .hero{background:#fff;color:#000;border-bottom:2px solid #000}
+  .hero p,.meta dd{color:#000} .hero h1 small,.meta dt{color:#555}
+  .activity{break-inside:avoid-page;border-color:#999}
+  th{background:#eee;color:#000}
+  textarea,input,select{border:1px solid #bbb;background:#fff}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <strong>Exam (2009)</strong>
+    <nav aria-label="Sections">
+      <a href="#part1">Before watching</a>
+      <a href="#part2">While watching</a>
+      <a href="#part3">After watching</a>
+    </nav>
+    <span class="saved" id="saved" aria-live="polite"></span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <div>
+      <h1>Exam <small>Critical Thinking, Logic &amp; Decision-Making</small></h1>
+      <p>Eight candidates. One question. Eighty minutes. Watch closely, question everything, and decide what is fact and what is assumption.</p>
+      <dl class="meta">
+        <dt>Level</dt><dd>B1+–B2</dd>
+        <dt>Movie</dt><dd>101 minutes</dd>
+        <dt>Class</dt><dd>Two 100-minute lessons with a 1-minute break</dd>
+      </dl>
+    </div>
+    <div class="paper" aria-hidden="true">
+      <span class="num">Candidate No. __</span>
+      <span class="clock">80:00</span>
+    </div>
+  </div>
+</section>
+
+<div class="who">
+  <div class="who-card">
+    <div><label for="studentName">Student name</label><input type="text" id="studentName" autocomplete="name"></div>
+    <div><label for="studentDate">Date</label><input type="text" id="studentDate" placeholder="MM/DD/YYYY"></div>
+  </div>
+</div>
+
+<main>
+  <section class="objectives">
+    <h2 style="font-family:var(--serif);font-size:1.35rem;margin:0">Learning objectives</h2>
+    <p class="lead" style="margin:.2rem 0 0">By the end of this lesson, you will be able to:</p>
+    <ul>
+      <li>Distinguish facts from assumptions.</li>
+      <li>Apply logical reasoning to solve problems.</li>
+      <li>Identify cognitive biases and errors in judgment.</li>
+      <li>Analyze human behavior under pressure.</li>
+      <li>Evaluate individual and group decision-making.</li>
+      <li>Develop evidence-based problem-solving strategies.</li>
+    </ul>
+  </section>
+
+  <!-- ================= PART 1 ================= -->
+  <section class="part" id="part1">
+    <div class="part-head"><span>1</span><h2>Before watching</h2></div>
+
+    <div class="activity">
+      <h3>Activity A. Warm-up discussion <span class="time">10 minutes</span></h3>
+      <p class="lead">Discuss the following questions with a partner. Write short notes.</p>
+      <ol class="qs">
+        <li><p>What is the difference between intelligence and critical thinking?</p><textarea></textarea></li>
+        <li><p>Can intelligent people make irrational decisions? Why?</p><textarea></textarea></li>
+        <li><p>How does pressure affect our ability to think logically?</p><textarea></textarea></li>
+        <li><p>Would you trust a stranger if you were competing for the same job?</p><textarea></textarea></li>
+        <li><p>When is cooperation more effective than competition?</p><textarea></textarea></li>
+        <li><p>Is breaking the rules ever the right decision?</p><textarea></textarea></li>
+        <li><p>What qualities should employers look for when hiring someone?</p><textarea></textarea></li>
+        <li><p>Have you ever made a problem more complicated than it actually was?</p><textarea></textarea></li>
+      </ol>
+    </div>
+
+    <div class="activity">
+      <h3>Activity B. Vocabulary development <span class="time">10 minutes</span></h3>
+
+      <h4>Task 1. Match the words with their definitions.</h4>
+      <div class="match">
+        <div id="matchList"></div>
+        <ul class="defs">
+          <li><b>A.</b>Information that supports a conclusion</li>
+          <li><b>B.</b>An unfair preference or judgment</li>
+          <li><b>C.</b>Something that limits your actions</li>
+          <li><b>D.</b>Reasoning from general principles to a specific conclusion</li>
+          <li><b>E.</b>A situation requiring a difficult choice</li>
+          <li><b>F.</b>A belief accepted without sufficient proof</li>
+          <li><b>G.</b>The ability to recover from difficulties</li>
+          <li><b>H.</b>Controlling someone to achieve a particular result</li>
+          <li><b>I.</b>A situation with more than one possible meaning</li>
+          <li><b>J.</b>A conclusion drawn from available information</li>
+        </ul>
+      </div>
+      <div class="btns"><button type="button" id="checkMatch">Check answers</button><span class="score" id="matchScore" aria-live="polite"></span></div>
+
+      <h4>Task 2. Complete the sentences.</h4>
+      <p class="lead">Use the vocabulary from Task 1.</p>
+      <div class="wordbank" aria-label="Word bank">
+        <span>assumption</span><span>deduction</span><span>evidence</span><span>bias</span><span>manipulation</span><span>dilemma</span><span>ambiguity</span><span>constraint</span><span>inference</span><span>resilience</span>
+      </div>
+      <div id="blanks"></div>
+      <div class="btns"><button type="button" id="checkBlanks">Check answers</button><span class="score" id="blankScore" aria-live="polite"></span></div>
+
+      <h4>Task 3. Personal application</h4>
+      <p class="lead">Choose three vocabulary words and write your own sentences.</p>
+      <ol class="qs">
+        <li><textarea aria-label="Sentence 1"></textarea></li>
+        <li><textarea aria-label="Sentence 2"></textarea></li>
+        <li><textarea aria-label="Sentence 3"></textarea></li>
+      </ol>
+    </div>
+
+    <div class="activity">
+      <h3>Activity C. Test your critical thinking <span class="time">15 minutes</span></h3>
+      <p class="lead">Work in small groups. Explain the reasoning behind each answer. Do not simply guess.</p>
+
+      <div class="challenge">
+        <h4>Challenge 1 – The race</h4>
+        <p>You are running a race and overtake the person in second place. What position are you in now?</p>
+        <div class="two">
+          <div><label>Answer</label><textarea></textarea></div>
+          <div><label>Reasoning</label><textarea></textarea></div>
+        </div>
+        <div class="reveal"><button type="button" class="ghost" data-reveal>Show answer</button>
+          <div class="reveal-text"><strong>Second place.</strong> You take the position of the person you passed. The runner in first place is still ahead of you.</div></div>
+      </div>
+
+      <div class="challenge">
+        <h4>Challenge 2 – The machines</h4>
+        <p>If five machines take five minutes to make five products, how long would 100 identical machines take to make 100 products?</p>
+        <div class="two">
+          <div><label>Answer</label><textarea></textarea></div>
+          <div><label>Reasoning</label><textarea></textarea></div>
+        </div>
+        <div class="reveal"><button type="button" class="ghost" data-reveal>Show answer</button>
+          <div class="reveal-text"><strong>5 minutes.</strong> Each machine makes one product in five minutes. 100 machines working at the same time make 100 products in the same five minutes.</div></div>
+      </div>
+
+      <div class="challenge">
+        <h4>Challenge 3 – The doctor</h4>
+        <p>A doctor gives you three pills and tells you to take one every 30 minutes, starting immediately. How long will it take to take all three pills?</p>
+        <div class="two">
+          <div><label>Answer</label><textarea></textarea></div>
+          <div><label>Reasoning</label><textarea></textarea></div>
+        </div>
+        <div class="reveal"><button type="button" class="ghost" data-reveal>Show answer</button>
+          <div class="reveal-text"><strong>60 minutes.</strong> Pill 1 at 0 minutes, pill 2 at 30 minutes, pill 3 at 60 minutes. Three pills means only two waiting periods.</div></div>
+      </div>
+
+      <div class="challenge">
+        <h4>Challenge 4 – The logical conclusion</h4>
+        <p>Consider the following statements:</p>
+        <div class="box">All managers are employees.<br>Some employees are creative.<br>Therefore, some managers are creative.</div>
+        <p>Is this conclusion necessarily true?</p>
+        <div class="two">
+          <div><label>Answer</label><textarea></textarea></div>
+          <div><label>Reasoning</label><textarea></textarea></div>
+        </div>
+        <div class="reveal"><button type="button" class="ghost" data-reveal>Show answer</button>
+          <div class="reveal-text"><strong>No.</strong> The creative employees might all be people who are not managers. The statements do not prove that any manager is in the creative group.</div></div>
+      </div>
+
+      <div class="challenge">
+        <h4>Challenge 5 – The interview</h4>
+        <p>Two candidates apply for a job.</p>
+        <div class="box"><strong>Candidate A</strong> is confident, charismatic and speaks fluently.<br><strong>Candidate B</strong> is nervous but provides stronger evidence of their professional abilities.</div>
+        <div class="q"><label>Who would you hire and why?</label><textarea></textarea></div>
+        <div class="q"><label>What biases might influence your decision?</label><textarea></textarea></div>
+      </div>
+
+      <div class="challenge">
+        <h4>Challenge 6 – The missing information</h4>
+        <p>A company reports that its employees are 30% more productive after introducing artificial intelligence.</p>
+        <div class="q"><label>What information would you need before accepting this claim as reliable?</label><textarea rows="3"></textarea></div>
+      </div>
+    </div>
+
+    <div class="activity">
+      <h3>Activity D. Make predictions <span class="time">5 minutes</span></h3>
+      <div class="box"><strong>Movie introduction.</strong> Eight candidates enter a room to complete the final stage of a job interview for a powerful company. They are given strict instructions and a limited amount of time. However, when they turn over their exam papers, they discover that the papers appear to be blank.</div>
+      <p class="lead">Discuss the following questions.</p>
+      <ol class="qs">
+        <li><p>What could be the real purpose of the exam?</p><textarea></textarea></li>
+        <li><p>Why might a company use such an unusual recruitment process?</p><textarea></textarea></li>
+        <li><p>What qualities might the company be looking for?</p><textarea></textarea></li>
+        <li><p>Would you cooperate with the other candidates or work independently?</p><textarea></textarea></li>
+        <li><p>What would be your first action after discovering the blank paper?</p><textarea></textarea></li>
+      </ol>
+      <div class="q"><label><strong>My prediction about the ending</strong></label><textarea rows="3"></textarea></div>
+    </div>
+  </section>
+
+  <!-- ================= PART 2 ================= -->
+  <section class="part" id="part2">
+    <div class="part-head"><span>2</span><h2>While watching</h2></div>
+    <p class="lead">Take short notes while watching the movie. You do not need to write complete sentences. Focus on important details, decisions and behaviors.</p>
+
+    <div class="activity">
+      <h3>Activity E. Observe the rules</h3>
+      <p class="lead">Pay close attention to the instructions at the beginning of the movie.</p>
+      <div class="tw"><table>
+        <thead><tr><th>Question</th><th>Your notes</th></tr></thead>
+        <tbody>
+          <tr><td class="k">How much time do the candidates have?</td><td><textarea></textarea></td></tr>
+          <tr><td class="k">How many questions must they answer?</td><td><textarea></textarea></td></tr>
+          <tr><td class="k">How many answers are required?</td><td><textarea></textarea></td></tr>
+          <tr><td class="k">What actions can disqualify a candidate?</td><td><textarea></textarea></td></tr>
+          <tr><td class="k">What are the candidates allowed to do?</td><td><textarea></textarea></td></tr>
+          <tr><td class="k">What information is missing?</td><td><textarea></textarea></td></tr>
+          <tr><td class="k">What assumptions do the candidates immediately make?</td><td><textarea></textarea></td></tr>
+        </tbody>
+      </table></div>
+      <div class="q"><label>Which instruction do you think is the most important? Why?</label><textarea rows="3"></textarea></div>
+    </div>
+
+    <div class="activity">
+      <h3>Activity F. Character analysis</h3>
+      <p class="lead">Observe how the candidates approach the problem. Identify their personalities, strategies and weaknesses.</p>
+      <div class="tw"><table>
+        <thead><tr><th>Character</th><th>Personality</th><th>Problem-solving strategy</th><th>Strength or weakness</th></tr></thead>
+        <tbody id="charRows"></tbody>
+      </table></div>
+      <h4>Additional observations</h4>
+      <div class="q"><label>Who demonstrates the strongest leadership skills?</label><textarea></textarea></div>
+      <div class="q"><label>Who appears to be the most manipulative?</label><textarea></textarea></div>
+      <div class="q"><label>Who demonstrates the best emotional control?</label><textarea></textarea></div>
+    </div>
+
+  </section>
+
+  <!-- ================= PART 3 ================= -->
+  <section class="part" id="part3">
+    <div class="part-head"><span>3</span><h2>After watching</h2></div>
+
+    <div class="activity">
+      <h3>Activity J. Comprehension and critical analysis <span class="time">15 minutes</span></h3>
+      <p class="lead">Answer the following questions using evidence from the movie.</p>
+      <ol class="qs">
+        <li><p>What was the actual question in the exam?</p><textarea></textarea></li>
+        <li><p>What was the correct answer?</p><textarea></textarea></li>
+        <li><p>Why did most candidates fail to recognize the question?</p><textarea></textarea></li>
+        <li><p>How did the candidates make a relatively simple problem more complicated?</p><textarea></textarea></li>
+        <li><p>What qualities was the company really testing?</p><textarea></textarea></li>
+      </ol>
+    </div>
+
+    <div class="activity">
+      <h3>Activity K. Redesign the exam <span class="time">15 minutes</span></h3>
+      <p class="lead">Imagine that you are a recruitment team looking for an employee with excellent critical thinking skills. Work in groups of three or four. Design your own recruitment challenge.</p>
+      <div class="box">
+        <strong>Your challenge must include:</strong> a problem that candidates must solve, three specific rules, a time limit, at least one misleading clue, three qualities you want to evaluate, and a fair method of selecting the winner.
+      </div>
+      <h4>Recruitment challenge template</h4>
+      <div class="tw"><table>
+        <thead><tr><th>Category</th><th>Your ideas</th></tr></thead>
+        <tbody id="recruitRows"></tbody>
+      </table></div>
+      <h4>Present your challenge</h4>
+      <p>Briefly present your recruitment challenge to the class. Explain what makes your challenge difficult, what skills it measures and how you will ensure that the recruitment process is fair and ethical.</p>
+      <div class="q"><label>Presentation notes</label><textarea rows="3"></textarea></div>
+    </div>
+
+    <div class="activity">
+      <h3>Activity M. Individual written reflection <span class="time">9 minutes</span></h3>
+      <p>Write a paragraph of 100–150 words answering the following question:</p>
+      <div class="box"><strong>What does the movie <em>Exam</em> teach us about critical thinking, and how can we apply these lessons in everyday life?</strong></div>
+      <p class="lead" style="margin-bottom:.2rem">Your paragraph must include:</p>
+      <ul class="checklist">
+        <li><label><input type="checkbox"> At least three vocabulary words from Activity B.</label></li>
+        <li><label><input type="checkbox"> One specific example from the movie.</label></li>
+        <li><label><input type="checkbox"> One example of a critical thinking mistake.</label></li>
+        <li><label><input type="checkbox"> One real-life application.</label></li>
+        <li><label><input type="checkbox"> Your personal opinion.</label></li>
+      </ul>
+
+      <h4>Useful expressions</h4>
+      <div class="tw"><table>
+        <thead><tr><th>Function</th><th>Expression</th></tr></thead>
+        <tbody>
+          <tr><td>Expressing an opinion</td><td>In my opinion...</td></tr>
+          <tr><td>Introducing evidence</td><td>A clear example from the movie is...</td></tr>
+          <tr><td>Identifying a mistake</td><td>The characters failed to recognize that...</td></tr>
+          <tr><td>Explaining consequences</td><td>As a result of this decision...</td></tr>
+          <tr><td>Suggesting alternatives</td><td>A more effective approach would be...</td></tr>
+          <tr><td>Applying knowledge</td><td>In everyday life, we can apply this lesson by...</td></tr>
+          <tr><td>Drawing a conclusion</td><td>Ultimately, the movie demonstrates that...</td></tr>
+        </tbody>
+      </table></div>
+
+      <h4><label for="reflection">Your reflection</label></h4>
+      <textarea id="reflection" rows="8"></textarea>
+      <div class="counter" id="wordCount" aria-live="polite">0 words (target: 100–150)</div>
+      <p class="lead" style="margin-top:1rem">If time allows, share your reflection with the class.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Your answers save automatically in this browser. Use Print to save a PDF copy to submit.</p>
+  <button type="button" onclick="window.print()">Print or save as PDF</button>
+  <button type="button" class="ghost" id="resetAll">Clear all answers</button>
+</footer>
+
+<script>
+(function(){
+  // ---------- Build repeated tables ----------
+  const ta = () => '<textarea></textarea>';
+  const fill = (id, rows, cells) => {
+    document.getElementById(id).innerHTML = rows.map(r =>
+      '<tr><td class="k">' + r + '</td>' + Array(cells).fill('<td>' + ta() + '</td>').join('') + '</tr>').join('');
+  };
+  fill('charRows', ['White','Black','Brown','Blonde','Brunette','Dark','Deaf','First disqualified candidate'], 3);
+  fill('recruitRows', ['Company name','Job position','Main challenge','Rule 1','Rule 2','Rule 3','Time limit','Misleading clue','Correct solution','Skills being tested','Selection criteria'], 1);
+
+  // ---------- Vocabulary match ----------
+  const words = ['Assumption','Deduction','Evidence','Bias','Manipulation','Dilemma','Ambiguity','Constraint','Inference','Resilience'];
+  const key = ['F','D','A','B','H','E','I','C','J','G'];
+  const letters = 'ABCDEFGHIJ'.split('');
+  document.getElementById('matchList').innerHTML = words.map((w,i) =>
+    '<div class="match-row"><span><b>' + (i+1) + '.</b> ' + w + '</span><select aria-label="Definition for ' + w + '"><option value="">–</option>' +
+    letters.map(l => '<option>' + l + '</option>').join('') + '</select><span class="mark" aria-hidden="true"></span></div>').join('');
+
+  document.getElementById('checkMatch').onclick = () => {
+    let s = 0;
+    document.querySelectorAll('#matchList .match-row').forEach((row,i) => {
+      const v = row.querySelector('select').value, m = row.querySelector('.mark');
+      const ok = v === key[i]; if (ok) s++;
+      m.textContent = v ? (ok ? '✓' : '✗') : ''; m.className = 'mark ' + (v ? (ok ? 'ok' : 'bad') : '');
+    });
+    document.getElementById('matchScore').textContent = s + ' / 10 correct';
+  };
+
+  // ---------- Fill in the blanks ----------
+  const blanks = [
+    ['Before making a decision, we should collect enough', '.', 'evidence'],
+    ['His', 'that everyone was dishonest created unnecessary conflict.', 'assumption'],
+    ['The instructions created', 'because they could be interpreted in different ways.', 'ambiguity'],
+    ['Personal', 'can prevent people from making objective decisions.', 'bias'],
+    ['The limited amount of time was a major', '.', 'constraint'],
+    ['She demonstrated', 'by remaining focused despite several failures.', 'resilience']
+  ];
+  document.getElementById('blanks').innerHTML = blanks.map((b,i) =>
+    '<div class="blank-row"><span>' + (i+1) + '. ' + b[0] + '</span><input type="text" aria-label="Blank ' + (i+1) + '" autocomplete="off" spellcheck="false"><span>' + b[1] + '</span><span class="mark" aria-hidden="true"></span></div>').join('');
+  document.getElementById('checkBlanks').onclick = () => {
+    let s = 0;
+    document.querySelectorAll('#blanks .blank-row').forEach((row,i) => {
+      const v = row.querySelector('input').value.trim().toLowerCase(), m = row.querySelector('.mark');
+      const ok = v === blanks[i][2]; if (ok) s++;
+      m.textContent = v ? (ok ? '✓' : '✗') : ''; m.className = 'mark ' + (v ? (ok ? 'ok' : 'bad') : '');
+    });
+    document.getElementById('blankScore').textContent = s + ' / 6 correct';
+  };
+
+  // ---------- Reveal answers ----------
+  document.querySelectorAll('[data-reveal]').forEach(btn => btn.onclick = () => {
+    const t = btn.nextElementSibling, open = t.classList.toggle('show');
+    btn.textContent = open ? 'Hide answer' : 'Show answer';
+  });
+
+  // ---------- Auto-grow textareas ----------
+  const grow = el => { el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; };
+
+  // ---------- Autosave ----------
+  const PREFIX = 'exam2009-workbook:';
+  const fields = Array.from(document.querySelectorAll('main textarea, main input, main select, .who input'));
+  const savedEl = document.getElementById('saved');
+  let timer;
+  const keyFor = (el,i) => PREFIX + (el.id || 'f' + i);
+  const store = {
+    get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+    set(k,v){ try { localStorage.setItem(k,v); return true; } catch(e){ return false; } },
+    del(k){ try { localStorage.removeItem(k); } catch(e){} }
+  };
+  fields.forEach((el,i) => {
+    const k = keyFor(el,i), v = store.get(k);
+    if (v !== null) { if (el.type === 'checkbox') el.checked = v === '1'; else el.value = v; }
+    const save = () => {
+      const ok = store.set(k, el.type === 'checkbox' ? (el.checked ? '1' : '0') : el.value);
+      if (el.tagName === 'TEXTAREA') grow(el);
+      clearTimeout(timer);
+      savedEl.textContent = ok ? 'Saved' : '';
+      timer = setTimeout(() => savedEl.textContent = '', 1500);
+      if (el.id === 'reflection') count();
+    };
+    el.addEventListener(el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input', save);
+  });
+  requestAnimationFrame(() => document.querySelectorAll('textarea').forEach(grow));
+  window.addEventListener('beforeprint', () => document.querySelectorAll('textarea').forEach(grow));
+
+  // ---------- Word count ----------
+  const refl = document.getElementById('reflection'), wc = document.getElementById('wordCount');
+  function count(){
+    const n = (refl.value.trim().match(/\S+/g) || []).length;
+    wc.textContent = n + (n === 1 ? ' word' : ' words') + ' (target: 100–150)';
+    wc.className = 'counter' + (n >= 100 && n <= 150 ? ' good' : '');
+  }
+  count();
+
+  // ---------- Reset ----------
+  document.getElementById('resetAll').onclick = () => {
+    if (!confirm('Clear every answer on this page? This cannot be undone.')) return;
+    fields.forEach((el,i) => {
+      store.del(keyFor(el,i));
+      if (el.type === 'checkbox') el.checked = false; else el.value = '';
+      if (el.tagName === 'TEXTAREA') grow(el);
+    });
+    document.querySelectorAll('.mark').forEach(m => { m.textContent = ''; m.className = 'mark'; });
+    document.getElementById('matchScore').textContent = '';
+    document.getElementById('blankScore').textContent = '';
+    count();
+  };
+})();
+</script>
+</body>
+</html>
